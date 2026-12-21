@@ -1,0 +1,2 @@
+import {Router} from 'express';import {requireAuth,permit} from '../middleware/auth.js';import * as o from '../controllers/operations.controller.js';import {wrap} from '../utils/errors.js';
+const r=Router();r.use(requireAuth,permit('customer'));r.post('/favourites',wrap(o.addFavourite));r.get('/favourites',wrap(o.listFavourites));r.delete('/favourites/:ventureId/:plotId',wrap(o.removeFavourite));r.get('/enquiries',wrap(o.myEnquiries));r.get('/site-visits',wrap(o.myVisits));r.get('/bookings',wrap(o.myBookings));r.post('/holds',wrap(o.holdPlot));export default r;
